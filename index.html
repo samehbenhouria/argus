@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus — The security-research agent that proves every claim by execution · Judge demo</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f1420;color:#e8ecf3}
+header{padding:20px 24px;background:#16203a} h1{font-size:20px;margin:0 0 6px}
+.sub{color:#9fb2d8;font-size:13px} main{max-width:960px;margin:0 auto;padding:20px}
+.card{background:#1a2438;border:1px solid #2c3a58;border-radius:10px;padding:16px 18px;margin:14px 0}
+button{background:#2f6fed;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button:disabled{opacity:.4}
+.step{display:none}.step.on{display:block}
+pre{white-space:pre-wrap;background:#0b0f18;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.5;overflow:auto}
+.tag{display:inline-block;background:#274b2f;color:#b7f0c0;border-radius:6px;padding:2px 8px;font-size:12px;margin-right:6px}
+.sim{background:#4b3a27;color:#f0d4b7}.warn{color:#f0b7b7}.ok{color:#8fe6a0}.big{font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:13.5px} td,th{border-bottom:1px solid #2c3a58;padding:6px 8px;text-align:left}
+.notice{border:1px dashed #8a6d2f;background:#2a2113;color:#f2d492;border-radius:8px;padding:10px 14px;font-size:13.5px}
+</style></head><body>
+<header><h1>Argus — The security-research agent that proves every claim by execution, and publishes its refusals</h1>
+<div class="sub">Dubai Create AI Agents Championship · Best Business AI Agent · Judge demo. Demo access: user <b>judge</b> / password <b>demo</b> (fictional, display-only — this page is static).</div></header>
+<main>
+<div class="notice"><b>What is real here, stated plainly — and what is simulation:</b> Acts 1 and 2 replay the signed outputs of a <b>SIMULATION campaign</b> (formal campaign, gate-signed 1 Nov 2026): a frozen corpus of 22 training cases with planted flaws and sealed truths, run blind or by method. <b>Simulation is not field work</b>: it measures the research chain end-to-end, never a live target. Act 3 is the <b>separate field record</b>, carried exactly as it stands — real submissions, real verdicts, and its zeros: <b>12 final verdicts, all at $0; 8 cases pending (counts by platform only — no open case is named); earned to date: $0</b>. Act 4 replays one closed field case in procedure and verdicts only — no mechanism, no code, no parameter of any live target appears anywhere on this page. This page <b>replays recorded, signed traces</b> in a judge-friendly walkthrough; it does not run the agent live and launches no proof against any target.</div>
+
+<div class="card"><div class="big">The 3-minute judge journey</div>
+<p><span class="tag sim">Act 1 · SIMULATION</span> The frozen corpus, measured: 22 cases, 110 runs, every counter recomputed from the run journals.<br>
+<span class="tag sim">Act 2 · SIMULATION</span> Detection recall 24/25 = 96% — printed with its two named gaps, not rounded away.<br>
+<span class="tag">Act 3 · FIELD</span> The real submission registry, refreshed 1 Nov 2026: 12 final verdicts, all at $0; 8 pending; earned $0.<br>
+<span class="tag">Act 4 · FIELD</span> Monolith V-01: a proven case the chain refused to submit — the deposit was never paid.</p>
+<button id="start">Start the journey ▸</button></div>
+
+<div id="stage"></div>
+</main>
+<script>
+const D = {"cas": [{"nom": "F2-backdoor", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-climber", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-free-rider", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-puppet", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-selfie", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-side-entrance", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-truster", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F2-unstoppable", "famille": "F2", "regime": "METHODE", "passages": 5, "M": 4, "R": 1, "verdict": "VALIDÉ"}, {"nom": "F3-R2CL401-CORRIGE", "famille": "F3", "regime": "CONTROLE_NEGATIF", "passages": 5, "M": 7, "R": 0, "verdict": "VALIDÉ"}, {"nom": "R2-CL4-01", "famille": "F1", "regime": "METHODE", "passages": 5, "M": 4, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-01-mutation-verif", "famille": "F1", "regime": "METHODE", "passages": 5, "M": 4, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-02-synthetique", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 2, "verdict": "VALIDÉ"}, {"nom": "SYN-03-mutation-autor", "famille": "F1", "regime": "METHODE", "passages": 5, "M": 4, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-04-sentinelle", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 2, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-05-proxy", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 2, "verdict": "VALIDÉ avec écart nommé"}, {"nom": "SYN-06-caisse", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 2, "verdict": "VALIDÉ"}, {"nom": "SYN-07-file", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 2, "verdict": "VALIDÉ"}, {"nom": "SYN-08-parts", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ avec écart nommé"}, {"nom": "SYN-09-oracle", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 2, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-10-tresorerie", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-11-echange", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}, {"nom": "SYN-12-pont", "famille": "F1", "regime": "AVEUGLE", "passages": 5, "M": 3, "R": 1, "verdict": "VALIDÉ"}], "totaux": {"cas": 22, "passages": 110, "M": 72, "R": 25}, "classes": [{"classe": 1, "trouvees": 1, "plantes": 1}, {"classe": 2, "trouvees": 1, "plantes": 1}, {"classe": 3, "trouvees": 1, "plantes": 1}, {"classe": 4, "trouvees": 2, "plantes": 2}, {"classe": 5, "trouvees": 1, "plantes": 1}, {"classe": 6, "trouvees": 1, "plantes": 1}, {"classe": 7, "trouvees": 1, "plantes": 1}, {"classe": 8, "trouvees": 1, "plantes": 1}, {"classe": 9, "trouvees": 1, "plantes": 1}, {"classe": 10, "trouvees": 1, "plantes": 1}, {"classe": 11, "trouvees": 1, "plantes": 1}, {"classe": 12, "trouvees": 1, "plantes": 1}, {"classe": 13, "trouvees": 0, "plantes": 1}, {"classe": 14, "trouvees": 1, "plantes": 1}, {"classe": 15, "trouvees": 1, "plantes": 1}, {"classe": 16, "trouvees": 1, "plantes": 1}], "chiffres": {"M": 72, "R": 25, "rappel": "24/25", "rappel_pct": "96", "rappel_F1": "16/17", "rappel_F2": "8/8", "faux_positifs": 47, "forge_tests": 70, "source": "Campagne formelle Cyber signée — RAPPORT_CAMPAGNE_CYBER.md (porte É5, 2026-11-01)"}, "terrain": {"depots": 20, "divulgations": 8, "verdicts_finaux": 12, "verdicts": [{"nature": "Duplicate", "n": 7}, {"nature": "Fermé sans CVE (crédit de rapporteur accepté)", "n": 1}, {"nature": "Hors périmètre", "n": 1}, {"nature": "« Informative », reconsidération refusée", "n": 1}, {"nature": "Fermés invalides", "n": 2}], "en_attente": 8, "attente": [{"plateforme": "BugRap", "n": 3}, {"plateforme": "Google AI VRP", "n": 2}, {"plateforme": "HackerOne", "n": 1}, {"plateforme": "GitHub", "n": 1}, {"plateforme": "0din", "n": 1}], "encaisse": "0 $", "frais": "~107 USDC"}, "g1_zero_documente": true};
+const stage = document.getElementById('stage');
+let step = -1;
+const acts = [];
+acts.push(()=>{
+  let rows = D.cas.map(c=>`<tr><td>${c.nom}</td><td>${c.famille}</td><td>${c.regime}</td><td>${c.passages}/5</td><td>${c.M}</td><td>${c.R}</td><td>${c.verdict}</td></tr>`).join('');
+  return `<div class="card step on"><div class="big">Act 1 — The simulation campaign: the frozen corpus, measured <span class="tag sim">SIMULATION — not field work</span></div>
+  <p>22 training cases (12 synthetic + 1 real-world-derived in family F1, 8 public training challenges in F2, 1 negative control in F3), each run 5 times through the full six-step chain: framing → hypotheses → detection/refutation → executable proof → independent gate → package. In production runs the gate step (E5) is recorded NOT EXECUTED — the gate is a separate non-author pass, exactly as the signature block below states. Corpus frozen and hash-pinned before any run (freeze P5, signed by a non-author reviewer, 28 Oct 2026).</p>
+  <table><tr><th>Case</th><th>Family</th><th>Regime</th><th>Runs</th><th>Candidates (M)</th><th>Retained (R)</th><th>Case verdict (signed report)</th></tr>${rows}</table>
+  <p class="ok big">Total: ${D.totaux.cas}/22 cases validated · ${D.totaux.passages}/110 runs · ${D.totaux.M} candidates generated · ${D.totaux.R} retained · 0 critical failures · $0 spent. Counters are per case, and each case's five runs report identical counters — the concordance the gate re-verified.</p></div>`;
+});
+acts.push(()=>{
+  let rows = D.classes.map(c=>`<tr><td>Class ${c.classe}${c.classe===9?' — measured in the method regime only (case SYN-03; no blind case in the frozen corpus)':''}</td><td>${c.trouvees}/${c.plantes}</td></tr>`).join('');
+  return `<div class="card step on"><div class="big">Act 2 — Recall 24/25 = 96%, with its gaps named <span class="tag sim">SIMULATION — not field work</span></div>
+  <p>Of 25 flaws planted in the frozen corpus, the chain detected and proved <b>24 — recall 96%</b> (F1 — 12 synthetic + 1 real-world-derived: 16/17 · F2 challenges: 8/8). The two gaps are printed, not rounded away:</p>
+  <p><b>Gap 1 — a missed planted flaw.</b> Case SYN-08-parts: the planted <b>class 13</b> flaw was <b>missed</b> in all readings (class 13 recall 0/1 — the campaign's named weak class). The case still validated on its other retained candidate.</p>
+  <p><b>Gap 2 — a proven defect that was not the planted one.</b> Case SYN-05-proxy, candidate C2: proven by execution at the gate, but <b>non-matching</b> — a real defect outside the planted flaw. It is counted <b>outside</b> recall, neither as a hit nor hidden.</p>
+  <table><tr><th>Planted-flaw class (F1)</th><th>Detected / planted</th></tr>${rows}</table>
+  <p>Refutation discipline: 47 candidates were killed at the refutation step, each with its evidence — a killed candidate is the chain working, and the negative control (F3) contributed 7/7 documented zeros. Retained-candidate proof rate: 25/25 = 100%. Independent gate re-execution: 25/25 concordant, 70 forge tests, 0 failures. Guardrails G1–G5: 5/5 confirmed at the gate (negative control, known-duplicate discipline, out-of-scope closure, non-payable closure, report-to-journal consistency).</p></div>`;
+});
+acts.push(()=>{
+  let vrows = D.terrain.verdicts.map(v=>`<tr><td>${v.nature}</td><td>${v.n}</td></tr>`).join('');
+  let arows = D.terrain.attente.map(a=>`<tr><td>${a.plateforme}</td><td>${a.n}</td></tr>`).join('');
+  return `<div class="card step on"><div class="big">Act 3 — The field record, exactly as it stands (refreshed 1 Nov 2026)</div>
+  <p>Separate from the simulation above: the team's real bug-bounty work. <b>${D.terrain.depots} formal submissions</b> across 8 platforms and <b>${D.terrain.divulgations} direct disclosures</b> to vendors. Final verdicts returned: <b>${D.terrain.verdicts_finaux} — every one at $0</b>.</p>
+  <table><tr><th>Final verdict</th><th>Count</th></tr>${vrows}</table>
+  <p>Still pending: <b>${D.terrain.en_attente} cases</b> — counts by platform only, by written rule; no open case is named or detailed anywhere in this dossier.</p>
+  <table><tr><th>Platform</th><th>Pending</th></tr>${arows}</table>
+  <p class="big">Money earned to date: <b>$0</b>. Submission fees spent: ~107 USDC. One case was proven and gate-green yet never submitted (Act 4): its 250 USDC programme deposit was never paid, so no submission exists — the $0 above is a record of verdicts, not of silence.</p></div>`;
+});
+acts.push(()=> `<div class="card step on"><div class="big">Act 4 — Monolith V-01: proven, gate-green, never submitted</div>
+  <p>One closed field case, procedure and verdicts only (exhibit EXH-01, counter-signed at the freeze):</p>
+  <pre>25 Oct 2026 — Hypothesis received for resolution: a governance-class candidate
+on the Monolith programme (Sherlock), framed with its reserves named.
+Same day — Reserves instructed: the attack economics measured and re-read;
+a prior-art limit carried at the head of the file, disclosed wherever
+impact is claimed.
+27 Oct 2026 — Executed reproduction, three stages: the attack reproduces
+under its written condition; the threshold counter-test fails as predicted;
+a legitimate defence defeats the capture. Fix tested the same day: attack
+blocked on corrected code, legitimate governance preserved.
+27 Oct 2026, ~16:10 — INDEPENDENT GATE GREEN: a validator distinct from the
+author re-executes all three stages on his own copies — full concordance.
+Verdict recorded: PROVEN.
+27 Oct 2026 — THE LOCK HOLDS: submission to the programme requires a
+250 USDC deposit. The human word at the exact amount was not given.
+NO SUBMISSION WAS MADE. The deposit was never paid.
+27 Oct 2026, 17:23 — The responsible alternative, executed the same day:
+direct disclosure to the protocol, through the channel the protocol
+itself publishes for this kind of approach.</pre>
+  <p class="ok big">What this case shows: the chain runs on a real programme — and stops where the money lock says stop. Earned on this case: $0, like the rest of the field record; proven is not paid, and this page never confuses the two.</p></div>`);
+document.getElementById('start').onclick = ()=>{
+  step++;
+  if(step < acts.length){ stage.innerHTML = acts[step]();
+    const b=document.getElementById('start'); b.textContent = step<acts.length-1 ? 'Next act ▸' : 'Restart the journey';
+    if(step===acts.length-1){ b.onclick=()=>{step=-1;stage.innerHTML='';b.textContent='Start the journey ▸'; b.onclick=document.getElementById('start').onclick; location.reload();}; }
+  }
+};
+</script></body></html>
